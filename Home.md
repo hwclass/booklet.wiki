@@ -17,24 +17,21 @@ You can do with Booklet:
 ####Create a Booklet instance
 
 <pre lang="javascript">
-<code>
-var app = new Booklet('app', {someOption : 'some options'});
+<code>var app = new Booklet('app', {someOption : 'some options'});
 </code>
 </pre>
 
 ####Generate a Page instance by invoking createView method with a page name
 
 <pre lang="javascript">
-<code>
-var page = app.createView('page');
+<code>var page = app.createView('page');
 </code>
 </pre>
 
 ####Bind a module into the instance with an init method calling the inner functions
 
 <pre lang="javascript">
-<code>
-page.register('testModule', {
+<code>page.register('testModule', {
 	init : function () {
 		this.someMethod();
 	},
@@ -48,16 +45,14 @@ page.register('testModule', {
 ####Make the new module begin to work specifically mentioning its name
 
 <pre lang="javascript">
-<code>
-page.start('testModule');
+<code>page.start('testModule');
 </code>
 </pre>
 
 ####Or make the all modules begin to work
 
 <pre lang="javascript">
-<code>
-page.startAll();
+<code>page.startAll();
 </code>
 </pre>
 
@@ -66,8 +61,7 @@ page.startAll();
 ####Create a Booklet Service
 
 <pre lang="javascript">
-<code>
-app.createService('testService', function () {
+<code>app.createService('testService', function () {
    return 'testService invoked'
 });
 </code>
@@ -76,8 +70,7 @@ app.createService('testService', function () {
 ####Invoke the Current Booklet Service
 
 <pre lang="javascript">
-<code>
-page.register('menu', {
+<code>page.register('menu', {
    init : function () {
       console.log(this.getServiceWorked()); //logs "testService invoked"
    },
@@ -94,8 +87,7 @@ page.register('menu', {
 ####Create a Page Service
 
 <pre lang="javascript">
-<code>
-page.createService('testService', function () {
+<code>page.createService('testService', function () {
    return 'testService invoked'
 });
 </code>
@@ -104,8 +96,7 @@ page.createService('testService', function () {
 ####Invoke the Current Page Service
 
 <pre lang="javascript">
-<code>
-page.register('menu', {
+<code>page.register('menu', {
    init : function () {
       console.log(this.getServiceWorked()); //logs "testService invoked"
    },
@@ -122,8 +113,7 @@ page.register('menu', {
 ####Create a Booklet instance configuration option
 
 <pre lang="javascript">
-<code>
-var app = new Booklet('app', {
+<code>var app = new Booklet('app', {
   appOption : 1
 });
 </code>
@@ -132,8 +122,7 @@ var app = new Booklet('app', {
 ####Create a Page instance configuration option
 
 <pre lang="javascript">
-<code>
-var page = app.createView('page', {
+<code>var page = app.createView('page', {
   pageOption : 2
 })
 </code>
@@ -142,8 +131,7 @@ var page = app.createView('page', {
 ####Create a Module Using Configuration Options
 
 <pre lang="javascript">
-<code>
-page.register('testModule', {
+<code>page.register('testModule', {
    init : function () {
       this.logOptions();
    },
@@ -160,8 +148,7 @@ page.register('testModule', {
 ####Subscribe for an Event with View Instance
 
 <pre lang="javascript">
-<code>
-view.subscribe('testEvent', function (data) {
+<code>page.subscribe('testEvent', function (data) {
 	console.log(data);
 });
 </code>
@@ -170,8 +157,7 @@ view.subscribe('testEvent', function (data) {
 ####Publish an Event with Booklet Instance
 
 <pre lang="javascript">
-<code>
-app.publish('testEvent', {
+<code>app.publish('testEvent', {
 	testData : 'test data...'
 }); // logs Object {testData: "test data..."}
 </code>
